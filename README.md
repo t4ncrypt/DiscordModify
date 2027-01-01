@@ -2,14 +2,14 @@
 
 Modded Discord Android APK (Discord 351.11 - Stable) with the tancrypt runtime, 72 built-in features, and a direct build pipeline. No Morphe needed to install the published APK.
 
-[**Download latest APK (v22)**](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord.apk) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
+[**Download latest APK (v23)**](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord.apk) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
 
 **Works with:** Discord **351.11 - Stable** base APK. The installed app keeps the **Discord** label and package (`com.discord`), with every in-app patch branded **tancrypt**.
 
-## Install (single release: v22)
+## Install (single release: v23)
 
 1. **Uninstall the original Discord app** (and any older modded build) from your phone first. This build uses package `com.discord` with a different signing key, so Android cannot install it over the original Discord.
-2. **Download `discord.apk` from this GitHub repo only:** [Download v22](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord.apk) (or open [Releases](https://github.com/t4ncrypt/DiscordModify/releases)).
+2. **Download `discord.apk` from this GitHub repo only:** [Download v23](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord.apk) (or open [Releases](https://github.com/t4ncrypt/DiscordModify/releases)).
 3. Open the APK and install it, then open **Discord → Settings → Features**.
 
 Every build uses a fresh RSA key, so a new install always needs the previous app removed first. The link inside the app (**About → App source**) opens this repository.
@@ -167,7 +167,7 @@ Publish a release:
 ```bash
 mkdir -p dist
 cp "Discord_351.11 - Stable.fixed.apk" dist/discord.apk
-GITHUB_TOKEN=<token> NO_PROXY=* python publish_github.py v22 "notes"
+GITHUB_TOKEN=<token> NO_PROXY=* python publish_github.py v23 "notes"
 ```
 
 `publish_github.py` creates the release as a draft, uploads `discord.apk`, and only then publishes it, so the `releases/latest/download/discord.apk` link never points at a missing asset.

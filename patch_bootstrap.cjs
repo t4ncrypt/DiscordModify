@@ -38,6 +38,30 @@ const replaceOnce = (text, oldStr, newStr) => {
   return text.split(oldStr).join(newStr);
 };
 
+// Quest desktop-identity fix (same client-identity binding as Auto Badge):
+// Play/Activity quest heartbeats and application lookups spoof desktop UA/X-Super-Properties.
+// Sending them with the mobile session token makes Discord revoke the token and log out
+// (HTTP 401 on POST /quests/{id}/heartbeat). Route those desktop-spoofed requests through a
+// desktop-bound token minted via Authentication Handoff; mobile video quests and mobile
+// activity quests stay on the phone session with no desktop headers at all.
+patched = replaceOnce(
+  patched,
+  "async function I(e,t){const n={application_id:e.task.applicationId,terminal:false};if(e.executablePath)n.executable_path=e.executablePath;const r=await yc('/quests/'+e.id+'/heartbeat',n,t,undefined,()=>{const t=E(e);return!!(t&&!t.userStatus.completedAt)});if(!d(e))return{value:0,completed:false};",
+  "async function I(e,t){const n={application_id:e.task.applicationId,terminal:false};if(e.executablePath)n.executable_path=e.executablePath;let h;if(t){if(!cc.user)throw new Error('Not signed in');let o;try{o=await tancryptDesktopToken(cc.user)}catch(err){const q=new Error('Desktop authorization unavailable');q.status=err&&err.status||0;q.desktopBlocked=true;throw q}h={authorization:o}}let r;try{r=await yc('/quests/'+e.id+'/heartbeat',n,t,undefined,()=>{const t=E(e);return!!(t&&!t.userStatus.completedAt)},h)}catch(err){if(t&&cc.user&&err&&(err.status===401||err.status===403))delete Qc.desktopTokens[cc.user];throw err}if(!d(e))return{value:0,completed:false};"
+);
+
+patched = replaceOnce(
+  patched,
+  "function vc(e){if(!e||e.beating===undefined||e.terminated||e.generation!==cc.generation)return;e.terminated=true;const t=cc.user,n=e.beating;try{const t=uc(),n=t&&t.getQuest(e.id);if(!n||!n.userStatus||!n.userStatus.enrolledAt||n.userStatus.completedAt||!(Dc(n.config&&n.config.expiresAt)>Date.now()))return}catch(e){return}yc('/quests/'+e.id+'/heartbeat',{terminal:true},n,undefined,()=>cc.user===t).then(n=>{const r=cc.user===t?Nc(n&&n.body):null;if(r)Oc({type:'QUESTS_SEND_HEARTBEAT_SUCCESS',questId:e.id,userStatus:r})},()=>{})}",
+  "function vc(e){if(!e||e.beating===undefined||e.terminated||e.generation!==cc.generation)return;e.terminated=true;const t=cc.user,n=e.beating;try{const t=uc(),n=t&&t.getQuest(e.id);if(!n||!n.userStatus||!n.userStatus.enrolledAt||n.userStatus.completedAt||!(Dc(n.config&&n.config.expiresAt)>Date.now()))return}catch(e){return}const send=h=>yc('/quests/'+e.id+'/heartbeat',{terminal:true},n,undefined,()=>cc.user===t,h).then(n=>{const r=cc.user===t?Nc(n&&n.body):null;if(r)Oc({type:'QUESTS_SEND_HEARTBEAT_SUCCESS',questId:e.id,userStatus:r})},err=>{if(n&&t&&err&&(err.status===401||err.status===403))delete Qc.desktopTokens[t]});if(n){if(!t)return;tancryptDesktopToken(t).then(o=>send({authorization:o}),()=>{});return}send()}"
+);
+
+patched = replaceOnce(
+  patched,
+  "const n=await yc('/applications/public?application_ids='+e,undefined,true,'get');const r=n&&n.body,",
+  "if(!cc.user)return null;let k;try{k=await tancryptDesktopToken(cc.user)}catch(err){return null}const n=await yc('/applications/public?application_ids='+e,undefined,true,'get',undefined,{authorization:k});const r=n&&n.body,"
+);
+
 // Auto Badge permanent mode: when badgesPermanent is on, the 1-3 active games stay
 // running forever (no timed switching), the minutes setting is locked, and turning it
 // off resumes normal rotation.

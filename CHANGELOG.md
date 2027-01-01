@@ -1,5 +1,11 @@
 # Changelog
 
+## v23 (2027-01-01)
+
+- Fixed Quest Completer logging the account out: desktop Play/Activity quest heartbeats (and application lookups) now use a separate desktop-bound token minted through Authentication Handoff instead of sending desktop headers on the mobile session token.
+- If handoff is refused, desktop quest heartbeats are skipped instead of risking a 401 session revoke. Video quests and mobile Activity quests stay on the normal phone session with no desktop headers.
+- Same 72 features as v22.
+
 ## v22 (2027-01-01)
 
 - Settings category and profile-bar shortcut now labeled **Features** (localized in all 29 languages); the tancrypt brand remains on About, links and credits.

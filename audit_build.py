@@ -48,6 +48,14 @@ chk(core.count('Qc.desktopPaused[') >= 7, 'pause guards wired', str(core.count('
 chk("err.status===401||err.status===403" in core, '401/403 badge failure pauses')
 chk("st===400||st===401||st===403||st===404||st===405" in core, 'handoff hard-fail pause set')
 
+# --- core: quest desktop heartbeat logout fix ---
+chk(core.count("o=await tancryptDesktopToken(cc.user)}catch(err){const q=new Error('Desktop authorization unavailable')") == 1, 'quest desktop heartbeat mints desktop token')
+chk("if(t&&cc.user&&err&&(err.status===401||err.status===403))delete Qc.desktopTokens[cc.user]" in core, 'quest desktop 401 clears cached token')
+chk("tancryptDesktopToken(t).then(o=>send({authorization:o}),()=>{})" in core, 'quest terminal heartbeat uses desktop token')
+chk("const n=await yc('/applications/public?application_ids='+e,undefined,true,'get',undefined,{authorization:k})" in core, 'quest app lookup uses desktop token')
+chk("yc('/quests/'+e.id+'/heartbeat',{terminal:true},n,undefined,()=>cc.user===t).then" not in core, 'old mobile-token terminal heartbeat removed')
+chk("const r=await yc('/quests/'+e.id+'/heartbeat',n,t,undefined,()=>{const t=E(e);return!!(t&&!t.userStatus.completedAt)});" not in core, 'old mobile-token quest heartbeat removed')
+
 # --- B: prior fixes + permanent UI ---
 chk(B.count('Venus') == 0 and B.count('venus') == 0 and "t.app===ri||t.app==='Ven'+'us Patches'" in B, 'B zero venus tokens, legacy backup tag kept')
 chk("badgesGamesAtOnce:2,badgesPermanent:false" in B, 'B permanent default')
@@ -105,6 +113,7 @@ chk(apk.read('assets/tancrypt/bootstrap.js').decode('utf-8') == bs, 'apk bootstr
 chk(all('venus' not in pl.texts[i].lower() for i in range(3)), 'bundle prelude texts zero venus')
 chk(pl.texts[0].count('__tancryptPatches') == 2, 'bundle prelude global guard renamed')
 chk('tancryptDesktopToken' in pl.texts[1] and "credentials:'include'" in pl.texts[1], 'bundle carries handoff fix')
+chk('tancryptDesktopToken(cc.user)' in pl.texts[1] and 'Desktop authorization unavailable' in pl.texts[1], 'bundle carries quest desktop heartbeat fix')
 chk("ht.error==='paused'" in pl.texts[2], 'bundle carries paused UI text')
 _base_apk = zipfile.ZipFile('Discord_351.11 - Stable.apk')
 _old_prefix = next(n[:-len('bootstrap.js')] for n in _base_apk.namelist() if n.startswith('assets/') and n.endswith('/bootstrap.js'))
