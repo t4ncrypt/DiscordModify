@@ -10,17 +10,17 @@ Modded Discord Android APK (Discord 351.11 - Stable) with the tancrypt runtime, 
 
 1. **Uninstall the original Discord app** (and any older modded build) from your phone first. This build uses package `com.discord` with a different signing key, so Android cannot install it over the original Discord.
 2. **Download `discord.apk` from this GitHub repo only:** [Download v22](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord.apk) (or open [Releases](https://github.com/t4ncrypt/DiscordModify/releases)).
-3. Open the APK and install it, then open **Discord → Settings → tancrypt**.
+3. Open the APK and install it, then open **Discord → Settings → Features**.
 
 Every build uses a fresh RSA key, so a new install always needs the previous app removed first. The link inside the app (**About → App source**) opens this repository.
 
 ## Contact Support
 
-Need help, found a bug, or want updates? Join the tancrypt Discord server: **[https://discord.gg/zNmPs6hKN](https://discord.gg/zNmPs6hKN)**. The same server is linked in the app under **tancrypt → About → Report a problem**.
+Need help, found a bug, or want updates? Join the tancrypt Discord server: **[https://discord.gg/zNmPs6hKN](https://discord.gg/zNmPs6hKN)**. The same server is linked in the app under **Discord → Settings → Features → About → Report a problem**.
 
 ## Features (72)
 
-All 72 features are included in the APK. Turn on only what you need in **Discord → Settings → tancrypt**.
+All 72 features are included in the APK. Turn on only what you need in **Discord → Settings → Features**.
 
 ### Messages (18)
 
