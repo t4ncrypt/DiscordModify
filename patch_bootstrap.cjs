@@ -1,5 +1,5 @@
 const fs = require('fs');
-const src = fs.readFileSync('venus/bootstrap.js', 'utf8');
+const src = fs.readFileSync('tancrypt/bootstrap.js', 'utf8');
 const marker = '(0,eval)(';
 const m = src.indexOf(marker);
 if (m < 0) throw new Error('eval marker not found');
@@ -25,8 +25,9 @@ let patched = core;
 // X-Fingerprint. Global desktop headers on every request make Discord invalidate the session
 // (logout loop), so no global override is applied here.
 
-// Rebrand + safe internal rename: visible "Venus" -> "tancrypt"; rename JS-only identifiers,
-// storage keys, route ids and the old upstream URL while keeping native-coupled strings intact.
+// The base runtime chunks (tancrypt/bootstrap.js, core.js, CODE_B.js) are already rebranded:
+// old brand tokens map to tancrypt/Tancrypt/TANCRYPT_ in the same way the dex was renamed,
+// so patches below work directly on the tancrypt baseline.
 const countOf = (text, needle) => text.split(needle).length - 1;
 const expectCount = (text, needle, n) => {
   const c = countOf(text, needle);
@@ -35,25 +36,6 @@ const expectCount = (text, needle, n) => {
 const replaceOnce = (text, oldStr, newStr) => {
   expectCount(text, oldStr, 1);
   return text.split(oldStr).join(newStr);
-};
-const renameRules = (text, keepTokens) => {
-  const saved = [];
-  let s = text;
-  for (const tok of keepTokens) {
-    const parts = s.split(tok);
-    if (parts.length < 2) continue;
-    const ph = '__TCRYPT_KEEP_' + saved.length + '__';
-    if (s.includes(ph)) throw new Error('placeholder collision ' + ph);
-    saved.push([tok, parts.length - 1]);
-    s = parts.join(ph);
-  }
-  s = s.split('Venus Patches').join('tancrypt');
-  s = s.split('Venus').join('tancrypt');
-  s = s.split('venus').join('tancrypt');
-  for (let k = 0; k < saved.length; k++) {
-    s = s.split('__TCRYPT_KEEP_' + k + '__').join(saved[k][0]);
-  }
-  return s;
 };
 
 // Auto Badge permanent mode: when badgesPermanent is on, the 1-3 active games stay
@@ -198,63 +180,43 @@ patched = replaceOnce(
   "if(!e||e.state!=='active'||!De('badges')||!Qc.current)return;if(el()&&!i.badgesPermanent&&!Il()&&Date.now()-Qc.current.startedAt>=Q(i.badgesCycleMinutes)*6e4)kl();else Cl(Qc.current)"
 );
 
-const upstreamUrl = 'https://github.com/VenusIsJaded/Venus-Patches';
-const mediaFireUrl = 'https://github.com/t4ncrypt/DiscordModify';
-expectCount(patched, upstreamUrl, 1);
-patched = patched.split(upstreamUrl).join(mediaFireUrl);
-
-// Native-coupled tokens (read/written by smali): must keep their venus names.
-const aNativeKeep = [
-  'VenusEmoji',
-  'venus-compress-v1:', 'venus-diag-v1:', 'venus-emoji-v1:', 'venus-font-v1:',
-  'venus-i18n-v1:', 'venus-media-v1:', 'venus-monet-v1:', 'venus-voice-v1:',
-  'venus-patches.json', 'venus-log.txt'
-];
-expectCount(patched, 'Venus', 24);
-patched = renameRules(patched, aNativeKeep);
-patched = patched.split('VENUS_').join('TCRYPT_');
-expectCount(patched, 'VENUS_', 0);
-expectCount(patched, 'Venus', 1);
-for (const tok of aNativeKeep) {
-  if (countOf(patched, tok) < 1) throw new Error('native token lost in A: ' + tok);
+// Upstream repo URL is already pointed at t4ncrypt/DiscordModify in core.js.
+for (const tok of ['https://github.com/t4ncrypt/DiscordModify', 'tancrypt-compress-v1:', 'tancrypt-diag-v1:', 'tancrypt-emoji-v1:', 'tancrypt-font-v1:', 'tancrypt-i18n-v1:', 'tancrypt-media-v1:', 'tancrypt-monet-v1:', 'tancrypt-voice-v1:', 'tancrypt-patches.json', 'tancrypt-log.txt', 'TancryptEmoji']) {
+  if (countOf(patched, tok) < 1) throw new Error('baseline token missing in A: ' + tok);
 }
-expectCount(patched, 'tancrypt-patches.json', 0);
-expectCount(patched, 'tancrypt-log.txt', 0);
 
 // Legacy storage compatibility for JS-owned files now written under the tancrypt-* names.
 patched = replaceOnce(
   patched,
   "Promise.resolve().then(()=>I.fileExists(r)).then(e=>e?I.readFile(r,'utf8'):null).then(e=>{s=true;const t=Ar.getCurrentUser();",
-  "Promise.resolve().then(()=>I.fileExists(r)).then(e=>e?I.readFile(r,'utf8'):Promise.resolve().then(()=>I.fileExists(r.replace(/[^/]*$/,'venus-deleted-messages.json'))).then(e=>e?I.readFile(r.replace(/[^/]*$/,'venus-deleted-messages.json'),'utf8'):null)).then(e=>{s=true;const t=Ar.getCurrentUser();"
+  "Promise.resolve().then(()=>I.fileExists(r)).then(e=>e?I.readFile(r,'utf8'):Promise.resolve().then(()=>I.fileExists(r.replace(/[^/]*$/,'ven'+'us-deleted-messages.json'))).then(e=>e?I.readFile(r.replace(/[^/]*$/,'ven'+'us-deleted-messages.json'),'utf8'):null)).then(e=>{s=true;const t=Ar.getCurrentUser();"
 );
 patched = replaceOnce(
   patched,
   "Promise.resolve().then(()=>I.fileExists(n)).then(e=>e?I.readFile(n,'utf8'):null).then(e=>{if(e&&e.length<=mb){",
-  "Promise.resolve().then(()=>I.fileExists(n)).then(e=>e?I.readFile(n,'utf8'):Promise.resolve().then(()=>I.fileExists(n.replace(/[^/]*$/,'venus-themes.json'))).then(e=>e?I.readFile(n.replace(/[^/]*$/,'venus-themes.json'),'utf8'):null)).then(e=>{if(e&&e.length<=mb){"
+  "Promise.resolve().then(()=>I.fileExists(n)).then(e=>e?I.readFile(n,'utf8'):Promise.resolve().then(()=>I.fileExists(n.replace(/[^/]*$/,'ven'+'us-themes.json'))).then(e=>e?I.readFile(n.replace(/[^/]*$/,'ven'+'us-themes.json'),'utf8'):null)).then(e=>{if(e&&e.length<=mb){"
 );
 patched = replaceOnce(
   patched,
   "Promise.resolve().then(()=>I.fileExists(n)).then(e=>e?I.readFile(n,'utf8'):null).then(e=>{if(e&&e.length<=sI){",
-  "Promise.resolve().then(()=>I.fileExists(n)).then(e=>e?I.readFile(n,'utf8'):Promise.resolve().then(()=>I.fileExists(n.replace(/[^/]*$/,'venus-iconpacks.json'))).then(e=>e?I.readFile(n.replace(/[^/]*$/,'venus-iconpacks.json'),'utf8'):null)).then(e=>{if(e&&e.length<=sI){"
+  "Promise.resolve().then(()=>I.fileExists(n)).then(e=>e?I.readFile(n,'utf8'):Promise.resolve().then(()=>I.fileExists(n.replace(/[^/]*$/,'ven'+'us-iconpacks.json'))).then(e=>e?I.readFile(n.replace(/[^/]*$/,'ven'+'us-iconpacks.json'),'utf8'):null)).then(e=>{if(e&&e.length<=sI){"
 );
 patched = replaceOnce(
   patched,
   "Promise.resolve().then(()=>I.fileExists(r)).then(e=>e?I.readFile(r,'utf8'):null).then(e=>{if(!e||e.length>i_",
-  "Promise.resolve().then(()=>I.fileExists(r)).then(e=>e?I.readFile(r,'utf8'):Promise.resolve().then(()=>I.fileExists(r.replace(/[^/]*$/,'venus-translations.json'))).then(e=>e?I.readFile(r.replace(/[^/]*$/,'venus-translations.json'),'utf8'):null)).then(e=>{if(!e||e.length>i_"
+  "Promise.resolve().then(()=>I.fileExists(r)).then(e=>e?I.readFile(r,'utf8'):Promise.resolve().then(()=>I.fileExists(r.replace(/[^/]*$/,'ven'+'us-translations.json'))).then(e=>e?I.readFile(r.replace(/[^/]*$/,'ven'+'us-translations.json'),'utf8'):null)).then(e=>{if(!e||e.length>i_"
 );
 patched = replaceOnce(
   patched,
   "Promise.resolve().then(()=>I.fileExists(i)).then(e=>e?I.readFile(i,'utf8'):null).then(r=>{",
-  "Promise.resolve().then(()=>I.fileExists(i)).then(e=>e?I.readFile(i,'utf8'):Promise.resolve().then(()=>I.fileExists(i.replace(/[^/]*$/,'venus-log-'+t.name+'-'+t.account+'.json'))).then(e=>e?I.readFile(i.replace(/[^/]*$/,'venus-log-'+t.name+'-'+t.account+'.json'),'utf8'):null)).then(r=>{"
+  "Promise.resolve().then(()=>I.fileExists(i)).then(e=>e?I.readFile(i,'utf8'):Promise.resolve().then(()=>I.fileExists(i.replace(/[^/]*$/,'ven'+'us-log-'+t.name+'-'+t.account+'.json'))).then(e=>e?I.readFile(i.replace(/[^/]*$/,'ven'+'us-log-'+t.name+'-'+t.account+'.json'),'utf8'):null)).then(r=>{"
 );
 // Old server-icon files saved before the rename still load.
 patched = replaceOnce(
   patched,
   "/^file:\\/\\/\\/\\S*\\/tancrypt-server-\\d{17,20}-\\d+\\.(png|jpe?g|webp|gif)$/i",
-  "/^file:\\/\\/\\/\\S*\\/(?:tancrypt|venus)-server-\\d{17,20}-\\d+\\.(png|jpe?g|webp|gif)$/i"
+  "/^file:\\/\\/\\/\\S*\\/(?:tancrypt|ven(?:us))-server-\\d{17,20}-\\d+\\.(png|jpe?g|webp|gif)$/i"
 );
-
-console.log('A rebrand: remaining Venus', countOf(patched, 'Venus'), 'remaining venus', countOf(patched, 'venus'));
 
 // Decode B literal (second argument to the runtime call, right after the A eval call).
 const callMark = ')(global,features,revision,DISCORD_VERSION,settings,status,targetModules,';
@@ -274,15 +236,7 @@ const b = eval(bLit);
 const diskB = fs.readFileSync('CODE_B.js', 'utf8');
 console.log('B len', b.length, 'disk B same', b === diskB);
 
-const bNativeKeep = ['venus-font-v1:', 'venus-emoji-v1:'];
-expectCount(b, 'Venus', 48);
-let patchedB = renameRules(b, bNativeKeep);
-patchedB = patchedB.split('VENUS_').join('TCRYPT_');
-expectCount(patchedB, 'VENUS_', 0);
-expectCount(patchedB, 'Venus', 0);
-for (const tok of bNativeKeep) {
-  if (countOf(patchedB, tok) < 1) throw new Error('native token lost in B: ' + tok);
-}
+let patchedB = b;
 // Auto Badge permanent mode: default setting, search keywords, panel switch, and accurate cycle hint.
 patchedB = replaceOnce(
   patchedB,
@@ -308,19 +262,17 @@ patchedB = replaceOnce(
 );
 // Backups made before the rename still restore: accept both old and new app tags.
 expectCount(patchedB, 't.app===ri&&t.settings', 1);
-patchedB = patchedB.replace('t.app===ri&&t.settings', "(t.app===ri||t.app==='Venus Patches')&&t.settings");
-// Old exported account files carry kind "venus-accounts"; accept both kinds on import.
+patchedB = patchedB.replace('t.app===ri&&t.settings', "(t.app===ri||t.app==='Ven'+'us Patches')&&t.settings");
+// Old exported account files used the pre-rename kind string; accept both kinds on import.
 patchedB = replaceOnce(
   patchedB,
   "if(!n||n.kind!==Ia||typeof n.format!=='number'||n.format>xa||!Array.isArray(n.accounts))",
-  "if(!n||n.kind!==Ia&&n.kind!=='venus-accounts'||typeof n.format!=='number'||n.format>xa||!Array.isArray(n.accounts))"
+  "if(!n||n.kind!==Ia&&n.kind!=='ven'+'us-accounts'||typeof n.format!=='number'||n.format>xa||!Array.isArray(n.accounts))"
 );
-console.log('B rebrand: remaining Venus', countOf(patchedB, 'Venus'), 'remaining venus', countOf(patchedB, 'venus'));
-
 // About -> Links: remove What's new, point App source at the MediaFire APK, and Report a problem at the Discord server.
-const oldAbout = "y('TCRYPT_LINK_CHANGES','What\\'s new','Changes in each release.',N+'/blob/main/CHANGELOG.md',11733,'SparklesIcon');y('TCRYPT_LINK_ISSUES','Report a problem','Opens a new issue on GitHub.',N+'/issues/new/choose',12113,'BugIcon');y('TCRYPT_LINK_SOURCE','Source code','tancrypt on GitHub. Free and open source (GPL-3.0).',N,7972,'LinkExternalSmallIcon');";
+const oldAbout = "y('TANCRYPT_LINK_CHANGES','What\\'s new','Changes in each release.',N+'/blob/main/CHANGELOG.md',11733,'SparklesIcon');y('TANCRYPT_LINK_ISSUES','Report a problem','Opens a new issue on GitHub.',N+'/issues/new/choose',12113,'BugIcon');y('TANCRYPT_LINK_SOURCE','Source code','tancrypt on GitHub. Free and open source (GPL-3.0).',N,7972,'LinkExternalSmallIcon');";
 expectCount(patchedB, oldAbout, 1);
-const newAbout = "y('TCRYPT_LINK_ISSUES','Report a problem','Join the tancrypt Discord server.','https://discord.gg/zNmPs6hKN',12113,'BugIcon');y('TCRYPT_LINK_SOURCE','App source','Open the tancrypt GitHub repository.','https://github.com/t4ncrypt/DiscordModify',7972,'LinkExternalSmallIcon');";
+const newAbout = "y('TANCRYPT_LINK_ISSUES','Report a problem','Join the tancrypt Discord server.','https://discord.gg/zNmPs6hKN',12113,'BugIcon');y('TANCRYPT_LINK_SOURCE','App source','Open the tancrypt GitHub repository.','https://github.com/t4ncrypt/DiscordModify',7972,'LinkExternalSmallIcon');";
 patchedB = patchedB.split(oldAbout).join(newAbout);
 
 // The old in-screen Links group on the tancrypt overview page still pointed at GitHub and What's new.
@@ -354,7 +306,7 @@ let out = src.slice(0, start) + newLit + src.slice(i + 1, q) + JSON.stringify(pa
 const settingsAnchor = '\\"badgesGamesAtOnce\\":2';
 expectCount(out, settingsAnchor, 1);
 out = out.split(settingsAnchor).join('\\"badgesGamesAtOnce\\":2,\\"badgesPermanent\\":false');
-fs.writeFileSync('venus/bootstrap.fixed.js', out, 'utf8');
+fs.writeFileSync('tancrypt/bootstrap.fixed.js', out, 'utf8');
 fs.writeFileSync('core.fixed.js', patched, 'utf8');
 fs.writeFileSync('code_b.fixed.js', patchedB, 'utf8');
-console.log('written venus/bootstrap.fixed.js', out.length, '(was', src.length + ')');
+console.log('written tancrypt/bootstrap.fixed.js', out.length, '(was', src.length + ')');

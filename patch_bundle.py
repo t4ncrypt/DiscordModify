@@ -1,5 +1,5 @@
 # Rebuild the HBC98 prelude inside assets/index.android.bundle from patched runtime chunks.
-# The runtime actually executed at boot is the prelude bytecode, not assets/venus/bootstrap.js.
+# The runtime actually executed at boot is the prelude bytecode, not the bundled bootstrap.js asset.
 import struct, zipfile, json, hashlib, hbc, bisect, os, sys
 from prelude_lib import Prelude
 
@@ -9,7 +9,8 @@ OUT_INJ = 'apk_assets/injection.fixed.json'
 
 apk = zipfile.ZipFile(SRC_APK)
 b = apk.read('assets/index.android.bundle')
-inj = json.loads(apk.read('assets/venus/injection.json'))
+apk_inj_name = next(n for n in apk.namelist() if n.startswith('assets/') and n.endswith('/injection.json'))
+inj = json.loads(apk.read(apk_inj_name))
 
 # --- HBC tables ---
 hdr = dict(zip(hbc.HEADER, struct.unpack_from('<20I', b, 32)))
@@ -188,7 +189,7 @@ assert old_texts[0].count(prelude_anchor) == 1, old_texts[0].count(prelude_ancho
 new_prelude_text = old_texts[0].replace(
     prelude_anchor,
     '\\"badgesGamesAtOnce\\":2,\\"badgesPermanent\\":false',
-)
+).replace('__venusPatches', '__tancryptPatches')
 print('retile segment 0 old len', len(old_texts[0]), 'new len', len(new_prelude_text))
 old_parts0 = seg_flat(0)
 parts0 = retile(old_parts0, new_prelude_text)
@@ -230,6 +231,11 @@ struct.pack_into('<I', out, 32, final_len)
 # small header pointer at 128
 struct.pack_into('<I', out, 128, new_nh & 0xffffff)
 struct.pack_into('<I', out, 132, ((new_nh >> 24) & 0xff) << 14)
+# Dead atom left in the old string pool: same-length swap keeps table offsets intact.
+_vc = out.count(b'Venus')
+if _vc:
+    out = out.replace(b'Venus', b'Tancr')
+    print('scrubbed dead string pool atoms', _vc)
 out += hashlib.sha1(out).digest()
 assert len(out) == final_len
 print('new bundle', len(out), 'was', len(b), 'newHeader', new_nh, 'tail', out[new_nh:new_nh + 56].hex())
@@ -255,6 +261,9 @@ assert 'badgesPermanent' in new_texts[0]
 assert new_texts[1] == new_chunks[0]
 assert new_texts[2] == new_chunks[1]
 assert 'tancrypt' in new_texts[1] and "'tancrypt'" in new_texts[1]
+for _seg in new_texts:
+    assert 'venus' not in _seg.lower(), 'leftover venus in prelude segment'
 print('new prelude branding check:'
-      ' seg1 Venus', new_texts[1].count('Venus'), 'tancrypt', new_texts[1].count('tancrypt'),
-      '| seg2 Venus', new_texts[2].count('Venus'), 'tancrypt', new_texts[2].count('tancrypt'))
+      ' seg1 tancrypt', new_texts[1].count('tancrypt'),
+      '| seg2 tancrypt', new_texts[2].count('tancrypt'),
+      '| venus total', sum(t.lower().count('venus') for t in new_texts))

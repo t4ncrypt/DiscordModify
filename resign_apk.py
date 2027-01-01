@@ -1,6 +1,6 @@
-# Repack Discord_351.11 - Stable.apk with patched assets/venus/bootstrap.js and sign with APK Signature Scheme v2.
+# Repack Discord_351.11 - Stable.apk with the tancrypt runtime/assets and sign with APK Signature Scheme v2.
 # Pure Python + cryptography. Output: Discord_351.11 - Stable.fixed.apk
-import sys, os, struct, zlib, hashlib, time, secrets, io
+import sys, os, struct, zlib, hashlib, time, secrets, io, glob
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, 'vendor')
 from cryptography.hazmat.primitives.asymmetric import rsa, padding
@@ -12,14 +12,15 @@ SRC = 'Discord_351.11 - Stable.apk'
 DST = 'Discord_351.11 - Stable.fixed.apk'
 PATCH_FILES = {
     b'assets/index.android.bundle': 'apk_assets/index.android.bundle.fixed',
-    b'assets/venus/injection.json': 'apk_assets/injection.fixed.json',
-    b'assets/venus/bootstrap.js': 'venus/bootstrap.fixed.js',
-    b'classes7.dex': 'classes7.fixed.dex',
 }
-import glob as _glob
-for _p in sorted(_glob.glob('venus/i18n_fixed/*.json')):
-    _name = os.path.basename(_p)
-    PATCH_FILES[('assets/venus/i18n/' + _name).encode('utf-8')] = _p.replace('\\', '/')
+for _p in sorted(glob.glob('dex_fixed/classes*.dex')):
+    PATCH_FILES[os.path.basename(_p).encode('utf-8')] = _p.replace('\\', '/')
+NEW_ASSETS = {
+    'assets/tancrypt/injection.json': open('apk_assets/injection.fixed.json', 'rb').read(),
+    'assets/tancrypt/bootstrap.js': open('tancrypt/bootstrap.fixed.js', 'rb').read(),
+}
+for _p in sorted(glob.glob('tancrypt/i18n_fixed/*.json')):
+    NEW_ASSETS['assets/tancrypt/i18n/' + os.path.basename(_p)] = open(_p, 'rb').read()
 PAGE = 16384
 ALIGN_TAG = 0xD935
 
@@ -50,6 +51,11 @@ for i in range(ent_total):
 assert p == cd_off + cd_size, (p, cd_off + cd_size)
 
 patch_map = {name: open(path, 'rb').read() for name, path in PATCH_FILES.items()}
+old_asset_prefix = None
+for _r in records:
+    if _r['name'].startswith(b'assets/') and _r['name'].endswith(b'/bootstrap.js'):
+        old_asset_prefix = _r['name'][:-len(b'bootstrap.js')]
+assert old_asset_prefix is not None, 'runtime asset prefix not found in base APK'
 
 def deflate_raw(b):
     co = zlib.compressobj(9, zlib.DEFLATED, -15)
@@ -83,6 +89,8 @@ for r in records:
     name = r['name']
     if name in skip_existing_sig:
         print('dropping old v1 signature entry', name.decode())
+        continue
+    if name.startswith(old_asset_prefix):
         continue
     loc = r['local_off']
     assert data[loc:loc+4] == b'PK\x03\x04', name
@@ -127,6 +135,18 @@ for r in records:
     nr = dict(r)
     nr.update(crc=crc, csize=csize, usize=usize, method=method, local_off=new_local_off, extra_local=extra_local)
     new_meta.append(nr)
+
+for name_str, data_b in NEW_ASSETS.items():
+    name = name_str.encode('utf-8')
+    payload = deflate_raw(data_b)
+    crc = zlib.crc32(data_b) & 0xffffffff
+    new_local_off = len(out)
+    lh = struct.pack('<4sHHHHHIIIHH', b'PK\x03\x04', 20, 0, 8, 0, 0x21, crc, len(payload), len(data_b), len(name), 0)
+    out += lh + name + payload
+    new_meta.append(dict(ver_made=20, ver_need=20, flags=0, method=8, mtime=0, mdate=0x21, crc=crc,
+                         csize=len(payload), usize=len(data_b), name=name, extra=b'', comment=b'',
+                         int_attr=0, ext_attr=0, local_off=new_local_off, disk_start=0, extra_local=b''))
+    print('added', name_str, 'usize', len(data_b), 'csize', len(payload))
 
 entries_end = len(out)
 print('entries bytes', entries_end)

@@ -14,7 +14,8 @@ class Prelude:
             inj = self.injection
         else:
             apk = zipfile.ZipFile('Discord_351.11 - Stable.apk')
-            inj = json.loads(apk.read('assets/venus/injection.json'))
+            inj_name = next(n for n in apk.namelist() if n.startswith('assets/') and n.endswith('/injection.json'))
+            inj = json.loads(apk.read(inj_name))
         self.co = inj['codeOffset']
         self.pre = inj['prefixSize']
         self.orig = inj['originalCodeSize']

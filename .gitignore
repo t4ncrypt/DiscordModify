@@ -4,7 +4,7 @@ dist/
 apk_assets/
 signing-cert.der
 
-# Local tooling / caches
+# Local tooling / caches / scratch
 __pycache__/
 *.pyc
 *.log
@@ -12,3 +12,5 @@ __pycache__/
 vendor/
 tools/
 smali*/
+dex_probe/
+dex_work/

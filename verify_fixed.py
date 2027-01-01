@@ -14,19 +14,31 @@ na = {i.filename: i for i in a.infolist()}
 nb = {i.filename: i for i in b.infolist()}
 dropped = set(na) - set(nb)
 added = set(nb) - set(na)
-print('dropped:', sorted(dropped), 'added:', sorted(added))
+print('dropped:', len(dropped), 'entries; added:', len(added), 'entries')
 diff = []
 for name in na:
     if name in dropped: continue
     da = a.read(name)
     db = b.read(name)
     if da != db: diff.append((name, len(da), len(db)))
-print('content diffs:', diff)
+print('content diffs:', len(diff))
 import glob as _glob, os as _os
-expected = {'assets/index.android.bundle', 'assets/venus/injection.json', 'assets/venus/bootstrap.js', 'classes7.dex'} | {
-    'assets/venus/i18n/' + _os.path.basename(p) for p in _glob.glob('venus/i18n_fixed/*.json')}
+old_prefix = next(n[:-len('bootstrap.js')] for n in na if n.startswith('assets/') and n.endswith('/bootstrap.js'))
+expected_dropped = {n for n in na if n.startswith(old_prefix)} | {'META-INF/MANIFEST.MF', 'META-INF/PUBLIC.SF', 'META-INF/PUBLIC.RSA'}
+expected_added = {'assets/tancrypt/injection.json', 'assets/tancrypt/bootstrap.js'} | {
+    'assets/tancrypt/i18n/' + _os.path.basename(p) for p in _glob.glob('tancrypt/i18n_fixed/*.json')}
+expected = {'assets/index.android.bundle'} | {
+    _os.path.basename(p) for p in _glob.glob('dex_fixed/classes*.dex')}
 got = {d[0] for d in diff}
-print('diff set matches expected:', got == expected, '(diff', len(got), 'expected', str(len(expected)) + ')')
+ok = True
+def check(cond, label):
+    global ok
+    print(('OK  ' if cond else 'FAIL'), label)
+    if not cond:
+        ok = False
+check(got == expected, 'content diff set matches expected (%d)' % len(expected))
+check(dropped == expected_dropped, 'old runtime assets dropped (%d)' % len(expected_dropped))
+check(added == expected_added, 'tancrypt assets added (%d)' % len(expected_added))
 if got != expected:
     print('  unexpected:', sorted(got - expected))
     print('  missing:', sorted(expected - got))
@@ -111,6 +123,24 @@ for info in b.infolist():
         if d % 16384: bad += 1; print('misaligned', info.filename, d % 16384)
 print('misaligned stored entries:', bad)
 # bootstrap patched content check
-print('bootstrap matches patched file:', b.read('assets/venus/bootstrap.js') == open('venus/bootstrap.fixed.js','rb').read())
-print('bundle matches patched file:', b.read('assets/index.android.bundle') == open('apk_assets/index.android.bundle.fixed','rb').read())
-print('injection matches patched file:', b.read('assets/venus/injection.json') == open('apk_assets/injection.fixed.json','rb').read())
+check(b.read('assets/tancrypt/bootstrap.js') == open('tancrypt/bootstrap.fixed.js','rb').read(), 'bootstrap matches patched file')
+check(b.read('assets/index.android.bundle') == open('apk_assets/index.android.bundle.fixed','rb').read(), 'bundle matches patched file')
+check(b.read('assets/tancrypt/injection.json') == open('apk_assets/injection.fixed.json','rb').read(), 'injection matches patched file')
+for p in sorted(_glob.glob('dex_fixed/classes*.dex')):
+    check(b.read(_os.path.basename(p)) == open(p, 'rb').read(), _os.path.basename(p) + ' matches fixed dex')
+for p in sorted(_glob.glob('tancrypt/i18n_fixed/*.json')):
+    n = 'assets/tancrypt/i18n/' + _os.path.basename(p)
+    check(b.read(n) == open(p, 'rb').read(), n + ' matches fixed i18n')
+# no old branding left in the packed runtime entries (standalone token, not words like French "survenus")
+import re as _re
+brand = _re.compile(rb'(?<![A-Za-z])venus(?![A-Za-z])', _re.I)
+leftovers = []
+for info in b.infolist():
+    if info.filename.startswith('assets/tancrypt/') or info.filename.endswith('.dex') or info.filename == 'assets/index.android.bundle':
+        raw = b.read(info.filename)
+        if brand.search(raw):
+            leftovers.append((info.filename, len(brand.findall(raw))))
+check(not leftovers, 'no venus tokens in runtime assets/dex/bundle ' + str(leftovers[:5]))
+print('RESULT:', 'ALL PASS' if ok else 'FAILURES PRESENT')
+if not ok:
+    sys.exit(1)

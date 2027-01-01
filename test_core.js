@@ -3,7 +3,7 @@ const vm = require('vm');
 const src = fs.readFileSync('core.fixed.js', 'utf8');
 console.log('core head', JSON.stringify(src.slice(0, 80)));
 console.log('core tail', JSON.stringify(src.slice(-120)));
-const bs = fs.readFileSync('venus/bootstrap.fixed.js', 'utf8');
+const bs = fs.readFileSync('tancrypt/bootstrap.fixed.js', 'utf8');
 const m = bs.match(/const settings=JSON\.parse\("((?:[^"\\]|\\.)*)"\)/);
 const settings = JSON.parse(JSON.parse('"' + m[1] + '"'));
 console.log('settings badgesPermanent', settings.badgesPermanent, Object.prototype.hasOwnProperty.call(settings, 'badgesPermanent'));

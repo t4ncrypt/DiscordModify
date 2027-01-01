@@ -1,5 +1,12 @@
 # Changelog
 
+## v21 (2027-01-01)
+
+- Full brand scrub: the old brand name is gone from the runtime, native dex classes, asset paths (`assets/tancrypt/`), internal tokens and settings keys.
+- Renamed the dex namespace to `app/tancrypt/*` across all 11 patched dex files; icon font is now `TancryptEmoji`.
+- Build pipeline updated: `patch_bootstrap.cjs`, `patch_bundle.py`, `resign_apk.py`, `verify_fixed.py`, `audit_build.py` and the prelude global guard (`__tancryptPatches`).
+- Legacy pre-rename data files (deleted messages, themes, icon packs, translations, logs, backups, accounts) still load at runtime.
+
 ## v20 (2027-01-01)
 
 - About → App source now opens the GitHub repository page (`https://github.com/t4ncrypt/DiscordModify`) instead of a direct download.
@@ -25,4 +32,4 @@
 
 - Added **Permanent** as the 4th option in `Switch games every` (Permanent / 10 / 15 / 30 min); removed the separate Permanent rotation toggle row.
 - Fixed desktop handoff so Auto Badge requests do not log the account out; failures pause instead.
-- Rebranded visible Venus strings to tancrypt across the app and all 29 languages.
+- Rebranded visible upstream strings to tancrypt across the app and all 29 languages.
