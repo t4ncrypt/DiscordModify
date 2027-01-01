@@ -1,5 +1,10 @@
 # Changelog
 
+## v22 (2027-01-01)
+
+- Settings category and profile-bar shortcut now labeled **Features** (localized in all 29 languages); the tancrypt brand remains on About, links and credits.
+- Same 72 features and behavior as v21.
+
 ## v21 (2027-01-01)
 
 - Full brand scrub: the old brand name is gone from the runtime, native dex classes, asset paths (`assets/tancrypt/`), internal tokens and settings keys.

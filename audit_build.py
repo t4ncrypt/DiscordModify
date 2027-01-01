@@ -79,9 +79,9 @@ for p in files:
     d = json.load(open(p, encoding='utf-8'))
     s = d['strings']
     qbad = [k for k, v in s.items() if isinstance(v, str) and '?' in v and '?' not in k]
-    if len(s) != 1734 or any(k not in s or not s[k] for k in need) or any(k in s for k in oldneed) or qbad:
+    if len(s) != 1732 or any(k not in s or not s[k] for k in need) or any(k in s for k in oldneed) or qbad:
         bad.append((os.path.basename(p), len(s), len(qbad)))
-chk(not bad, 'i18n 1734 keys x29 with all new strings, no old keys, no ? corruption', str(bad[:3]))
+chk(not bad, 'i18n 1732 keys x29 with all new strings, no old keys, no ? corruption', str(bad[:3]))
 
 # --- bootstrap.fixed.js ---
 chk(bs.count('badgesPermanent') >= 1, 'bootstrap settings has badgesPermanent')
