@@ -2,7 +2,7 @@
 
 Modded Discord Android APK (Discord 351.11 - Stable) with the tancrypt runtime, 72 built-in features, and a direct build pipeline. No Morphe needed to install the published APK.
 
-[**Download latest APK (v21)**](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord.apk) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md)
+[**Download latest APK (v21)**](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord.apk) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
 
 **Works with:** Discord **351.11 - Stable** base APK. The installed app keeps the **Discord** label and package (`com.discord`), with every in-app patch branded **tancrypt**.
 
@@ -13,6 +13,10 @@ Modded Discord Android APK (Discord 351.11 - Stable) with the tancrypt runtime, 
 3. Open the APK and install it, then open **Discord → Settings → tancrypt**.
 
 Every build uses a fresh RSA key, so a new install always needs the previous app removed first. The link inside the app (**About → App source**) opens this repository.
+
+## Contact Support
+
+Need help, found a bug, or want updates? Join the tancrypt Discord server: **[https://discord.gg/zNmPs6hKN](https://discord.gg/zNmPs6hKN)**. The same server is linked in the app under **tancrypt → About → Report a problem**.
 
 ## Features (72)
 
