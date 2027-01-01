@@ -1,0 +1,14 @@
+# Base and built APKs (too large for git; distributed via Releases)
+*.apk
+dist/
+apk_assets/
+signing-cert.der
+
+# Local tooling / caches
+__pycache__/
+*.pyc
+*.log
+*.pkl
+vendor/
+tools/
+smali*/
