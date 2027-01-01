@@ -16,7 +16,7 @@ Every build uses a fresh RSA key, so a new install always needs the previous app
 
 ## Contact Support
 
-Need help, found a bug, or want updates? Join the tancrypt Discord server: **[https://discord.gg/zNmPs6hKN](https://discord.gg/zNmPs6hKN)**. The same server is linked in the app under **Discord → Settings → Features → About → Report a problem**.
+Need help, found a bug, or want updates? Join the tancrypt Discord server: **[https://discord.gg/zNmPs6hKN](https://discord.gg/zNmPs6hKN)**. The same server is linked in the app under **Discord → Settings → About → Report a problem**.
 
 ## Features (72)
 
