@@ -1,18 +1,42 @@
 # DiscordModify (tancrypt)
 
-Modded Discord Android APK (Discord 351.11 - Stable) with the tancrypt runtime, 72 built-in features, and a direct build pipeline. No Morphe needed to install the published APK.
+Modded Discord builds for Android and Windows PC with the tancrypt runtime: the 72-feature Android APK, the Discord Phoenix (Rust) client with the tancrypt plugin, and PC builds for the installed Discord client.
 
-[**Download latest APK (v23)**](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord.apk) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
+[**Downloads (v23)**](https://github.com/t4ncrypt/DiscordModify/releases/tag/v23) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
 
-**Works with:** Discord **351.11 - Stable** base APK. The installed app keeps the **Discord** label and package (`com.discord`), with every in-app patch branded **tancrypt**.
+**Release v23 files — 2 platforms, Original + Rust**
 
-## Install (single release: v23)
+| Platform | Version | File | What it is |
+| --- | --- | --- | --- |
+| Phone (Android) | Original | [`discord-original.apk`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-original.apk) | Modded Discord 351.11 - Stable APK, 72 features in **Discord → Settings → Features** (`com.discord`) |
+| Phone (Android) | Rust | [`discord-rust.apk`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-rust.apk) | Official Discord Phoenix (Rust) client with tancrypt Quests & Badges plugin (`com.discord.phoenix`, arm64-v8a) |
+| PC (Windows) | Original | [`tancrypt-pc-original.exe`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/tancrypt-pc-original.exe) | Launcher for installed Electron Discord; opens Discord with the tancrypt runtime, no Discord files modified |
+| PC (Windows) | Rust | [`tancrypt-pc-rust.exe`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/tancrypt-pc-rust.exe) | tancrypt plugin launcher for installed Discord Phoenix + Sunbird |
 
-1. **Uninstall the original Discord app** (and any older modded build) from your phone first. This build uses package `com.discord` with a different signing key, so Android cannot install it over the original Discord.
-2. **Download `discord.apk` from this GitHub repo only:** [Download v23](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord.apk) (or open [Releases](https://github.com/t4ncrypt/DiscordModify/releases)).
-3. Open the APK and install it, then open **Discord → Settings → Features**.
+## Install — Phone (Android)
 
-Every build uses a fresh RSA key, so a new install always needs the previous app removed first. The link inside the app (**About → App source**) opens this repository.
+1. **Uninstall the original Discord app** (and any older modded build) from your phone first. Every build uses a different signing key, so Android cannot install it over the store app or an older modded build.
+2. **Download from this GitHub repo only:**
+   - **Original:** [discord-original.apk](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-original.apk) — Discord 351.11 - Stable (`com.discord`). Open the APK, install it, then open **Discord → Settings → Features**.
+   - **Rust (Phoenix):** [discord-rust.apk](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-rust.apk) — Discord Phoenix (`com.discord.phoenix`, arm64-v8a). Open the APK, install it, then sign in to Phoenix; Quests & Badges plugin is built in.
+3. Every build uses a fresh RSA key, so a new install always needs the previous app removed first. The link inside the Original app (**About → App source**) opens this repository.
+
+**Original APK:** the installed app keeps the **Discord** label and package (`com.discord`), with every in-app patch branded **tancrypt**. All 72 features are listed below.
+
+## Install — PC (Windows)
+
+**Original — `tancrypt-pc-original.exe`**
+
+1. Keep the normal Discord desktop app installed (`%LOCALAPPDATA%\Discord\app-*`). No Discord files are modified.
+2. Run `tancrypt-pc-original.exe`. It starts Discord with a local debugging port and attaches the tancrypt runtime; keep it running while you use Discord.
+3. Click the **tancrypt** button at the bottom-left to open the panel (**Fitur**, **Tampilan**, **Akun**, **Info**). **Complete Quests automatically** and **Complete badges automatically** are in the **Fitur** tab; settings save automatically.
+
+**Rust — `tancrypt-pc-rust.exe`**
+
+1. Install **Discord Phoenix** and **Sunbird** first (`%LOCALAPPDATA%\Sunbird\sunbird.exe`). `tancrypt-pc-rust.exe` does not modify Discord Phoenix files.
+2. Run `tancrypt-pc-rust.exe`. It writes the tancrypt plugin into `%LOCALAPPDATA%\Tancrypt\rust-home` and starts Discord Phoenix through Sunbird with that plugin home.
+3. Open Sunbird's plugin settings for **tancrypt** to toggle features (all off by default): **Complete Quests automatically**, **Complete badges automatically**, hide typing, send long messages, reply without pinging, delete without a trace, keep deleted messages, translate messages, view raw data, custom CSS and custom font.
+4. Options: `--prepare-only` writes the plugin without launching; `--home DIR` changes the plugin home; `--sunbird EXE` or `--discord DIR` override detected paths.
 
 ## Contact Support
 
