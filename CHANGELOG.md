@@ -16,6 +16,8 @@
 - Toggling any feature refreshes the panel in place, keeping the current scroll position.
 - Fixed duplicated `completed` text in the quest status line.
 - Runtime/launcher version bumped to 24.1.0.
+- Feature options now open inside a collapsible `>` group on the feature row, like the phone version. Quests, Badges and every other feature with settings (font, themes, accent/highlight color, translate language, platform spoof mode, watched users, HypeSquad) keep their options inside the row instead of separate tabs or bottom sections; the panel now has Features and Info tabs.
+- Runtime/launcher version bumped to 24.2.0.
 
 ### PC Rust — `discord-pc-rust.exe`
 - Reply without pinging only clears `replied_user` and keeps existing `allowed_mentions` fields (`parse`, `roles`).
