@@ -1,5 +1,15 @@
 # Changelog
 
+## v25 (2027-01-02)
+
+### Auto Quests — all Quest types run together
+- **Phone Original — `discord-original.apk`:** Auto Quests now starts every accepted Video, Play and Activity Quest at the same time instead of one quest at a time. The quest engine tracks a map of active runs, so disabling one quest type stops only runs of that type, disabling Auto Quests stops every run with terminal heartbeats, and the status row lists the active quest names.
+- **PC Original — `discord-pc-original.exe` (24.3.0):** Auto Quests runs every pending Video, Play and Activity Quest concurrently from each scan. Quest status shows `Working on N quests: ...` with per-quest progress, and stopping/toggling off sends terminal heartbeats for all active heartbeat quests.
+- **PC Rust — `discord-pc-rust.exe` (24.2.0):** the bundled Discord Mods plugin tracks all active quest runs at once, starts every pending quest per scan, and stops every run cleanly on toggle-off or plugin unload.
+- **Browser extension — `tancrypt-auto-quest-1.9.5.zip`:** the type queues and concurrency caps were removed; every pending quest runs in parallel at the same time across Watch Video, Play Game, Play Activity, Stream and Achievement quests.
+- **Phone Rust — `discord-rust.apk`:** unchanged from v23/v24 (same build and SHA-256).
+
+
 ## v24 (2027-01-02)
 
 ### PC Original — `discord-pc-original.exe`
