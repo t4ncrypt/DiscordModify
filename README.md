@@ -47,6 +47,47 @@ Modded Discord builds for Android and Windows PC. Every build ships the same **7
 4. Options: `--prepare-only` writes the plugin and bundled Sunbird files without launching Phoenix, `--home DIR` overrides the plugin home, `--sunbird-dir DIR` overrides where Sunbird is extracted, `--discord DIR` overrides the Discord folder, `--version`, `--help`.
 5. Sunbird is distributed under the EUPL-1.2; its license notice is included with the bundled runtime.
 
+## Uninstall — PC (PowerShell)
+
+### PC Original — restore Discord
+
+Open **PowerShell** (no admin needed) and run the uninstall option. Close Discord first so it reloads the stock loader on next start:
+
+```powershell
+& "$env:USERPROFILE\Downloads\discord-pc-original.exe" --uninstall
+```
+
+If the exe is not in `Downloads`, use its full path. The command restores `index.js` from `index.js.discord-orig` (or the stock loader if the backup is missing) and deletes `discord_features.js` in `%LOCALAPPDATA%\Discord\app-*\modules\discord_desktop_core-1\discord_desktop_core`, then restart Discord. The Mods button and panel are gone.
+
+If the exe is already deleted, restore manually in PowerShell:
+
+```powershell
+$base = "$env:LOCALAPPDATA\Discord"
+Get-ChildItem "$base\app-*" -Directory | ForEach-Object {
+  $core = Join-Path $_.FullName "modules\discord_desktop_core-1\discord_desktop_core"
+  if (Test-Path (Join-Path $core "index.js.discord-orig")) {
+    Copy-Item (Join-Path $core "index.js.discord-orig") (Join-Path $core "index.js") -Force
+    Remove-Item (Join-Path $core "index.js.discord-orig") -Force
+  } else {
+    Set-Content (Join-Path $core "index.js") "module.exports = require('./core.asar');"
+  }
+  Remove-Item (Join-Path $core "discord_features.js") -Force -ErrorAction SilentlyContinue
+}
+```
+
+Restart Discord after running it.
+
+### PC Rust — remove Sunbird and the Mods plugin
+
+Close Discord Phoenix, Sunbird and any `discord-pc-rust.exe` window, then run in **PowerShell**:
+
+```powershell
+Remove-Item "$env:LOCALAPPDATA\Discord\phoenix-mod" -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item "$env:LOCALAPPDATA\Sunbird" -Recurse -Force -ErrorAction SilentlyContinue
+```
+
+`phoenix-mod` holds the Mods plugin; `Sunbird` holds the bundled `sunbird.exe`, `phoenix.dll`, `version.txt` and `discord.txt`. Phoenix itself stays installed and untouched. Delete `discord-pc-rust.exe` to remove the launcher too; running it again reinstalls the plugin.
+
 ## Contact Support
 
 Need help, found a bug, or want updates? Join the **tancrypt Discord server**: **[https://discord.gg/zNmPs6hKN](https://discord.gg/zNmPs6hKN)**. The same server is linked in the app under **Discord → Settings → About → Report a problem**.
