@@ -2,9 +2,9 @@
 
 Modded Discord builds for Android and Windows PC. Every build ships the same **72-feature catalog including Auto Quests and Auto Badges**, with an Original build (the full feature set) and a Rust build (Discord Phoenix powered by Sunbird on desktop, and a patched Phoenix client on Android).
 
-[**Downloads (v23)**](https://github.com/t4ncrypt/DiscordModify/releases/tag/v23) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
+[**Downloads (v24)**](https://github.com/t4ncrypt/DiscordModify/releases/tag/v24) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
 
-**Release v23 files — 2 platforms, Original + Rust**
+**Release v24 files — 2 platforms, Original + Rust**
 
 | Platform | Version | File | What it is |
 | --- | --- | --- | --- |
@@ -213,7 +213,7 @@ node pc_rust_plugin_test.js
 Publish a release:
 
 ```bash
-GITHUB_TOKEN=<token> python publish_github.py v23 "notes"
+GITHUB_TOKEN=<token> python publish_github.py v24 "notes"
 ```
 
 ## Credits & license
