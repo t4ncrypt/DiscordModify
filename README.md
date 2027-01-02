@@ -10,14 +10,14 @@ Modded Discord builds for Android and Windows PC. Every build ships the same **7
 | --- | --- | --- | --- |
 | Phone (Android) | Original | [`discord-original.apk`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-original.apk) | Modded Discord 351.11 - Stable APK, all 72 features in **Discord → Settings → Features** (`com.discord`) |
 | Phone (Android) | Rust | [`discord-rust.apk`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-rust.apk) | Patched Discord Phoenix (Rust) Android client (`com.discord.phoenix`, arm64-v8a), access gate patched; stock Phoenix UI, no plugin bundled |
-| PC (Windows) | Original | [`discord-pc-original.exe`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-pc-original.exe) | Installer/patcher for the installed Electron Discord. Adds the Features panel directly inside Discord (`Discord → Mods`), 72-feature catalog with desktop controls; uninstall restores the original loader |
+| PC (Windows) | Original | [`discord-pc-original.exe`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-pc-original.exe) | Installer/patcher for the installed Electron Discord. Adds the Mods panel directly inside Discord (`Discord → Mods`) with 27 desktop features including Auto Quests and Auto Badges; uninstall restores the original loader |
 | PC (Windows) | Rust | [`discord-pc-rust.exe`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-pc-rust.exe) | Bundled Sunbird + `phoenix.dll` + Mods plugin launcher for an installed Discord Phoenix. Extracts Sunbird, prepares the plugin, and opens Phoenix through Sunbird |
 
 ## What's inside
 
 - **Phone Original:** all **72 features including Auto Quests and Auto Badges** in **Discord → Settings → Features**. Auto Quests finishes video, Play and Activity Quests in the background. Auto Badges plays real PC games in the background for game time and unique games, with Permanent rotation. Full feature list and benefits below.
 - **Phone Rust:** official Discord Phoenix (Rust Android client) with the account access gate patched and signed with a fresh key. Stock Phoenix UI; the tancrypt plugin and Sunbird are desktop-only and are not included in this APK.
-- **PC Original:** the same **72-feature catalog including Auto Quests and Auto Badges**, shown inside Discord under the **Mods** button. **27 desktop controls** switch on directly in the panel; phone-only entries stay listed and are marked **Phone only**. Quests and Badges panels include video/Play/Activity, auto-enroll, game time, unique games, cycle interval, games at once and Permanent.
+- **PC Original:** **27 desktop features including Auto Quests and Auto Badges**, shown inside Discord under the **Mods** button; Android-only entries are hidden from the panel. Quests and Badges panels include video/Play/Activity, auto-enroll, game time, unique games, cycle interval, games at once and Permanent.
 - **PC Rust:** bundled Sunbird runtime plus the Discord Mods plugin for Discord Phoenix with Auto Quests, Auto Badges, hide typing, send long messages, reply without pinging, delete without a trace, keep deleted messages, translate messages, view raw data, custom CSS and custom font. The plugin is loaded through Sunbird's plugin loader (`PHOENIX_HOME`).
 
 ## Install — Phone (Android)
@@ -35,7 +35,7 @@ Modded Discord builds for Android and Windows PC. Every build ships the same **7
 1. Keep the normal **Discord desktop** app installed (`%LOCALAPPDATA%\Discord\app-*`). Electron Discord only; the PowerShell client and Phoenix are not touched by this build.
 2. Run `discord-pc-original.exe`. The installer finds the newest `app-*` folder, backs up the original `modules\discord_desktop_core-1\discord_desktop_core\index.js` to `index.js.discord-orig`, and writes the Discord PC Original loader plus its embedded `discord_features.js` runtime into the same folder. The loader hooks Electron's `web-contents-created` event and injects the runtime into Discord pages.
 3. If Discord is not running, the installer opens it. If Discord is already open, it does **not** kill it — restart Discord manually to load the panel.
-4. Click the **Mods** button at the bottom-left of Discord to open the panel: **Features**, **Appearance**, **Account**, **Info**. The **Features** tab lists the full 72-feature catalog, including **Complete Quests automatically** and **Complete badges automatically**; entries that need an Android-only system API are marked **Phone only**. Settings save automatically in Discord localStorage. Some gateway features take effect after a reconnect (`Ctrl+R`).
+4. Click the **Mods** button at the bottom-left of Discord to open the panel: **Features**, **Appearance**, **Account**, **Info**. The **Features** tab lists the 27 desktop features, including **Complete Quests automatically** and **Complete badges automatically**; Android-only entries are not shown. Settings save automatically in Discord localStorage. Some gateway features take effect after a reconnect (`Ctrl+R`).
 5. Options: `--discord PATH` (Discord.exe, app-* folder or Discord install folder), `--install-only` / `--no-launch`, `--status`, `--uninstall` (restores `index.js` and deletes the panel files), `--version`, `--help`.
 6. The installer does not run while making changes to a running Discord process and never modifies the user's data folder. Uninstall is a clean restore of the backed-up loader.
 
@@ -53,7 +53,7 @@ Need help, found a bug, or want updates? Join the **tancrypt Discord server**: *
 
 ## Features (72) — detailed list and benefits
 
-All 72 features are included in the Phone Original APK and documented here for every build. The PC Original panel lists all 72 and lets you toggle the 27 that map to desktop Discord; Android-only entries are marked **Phone only** in the panel. The PC Rust Sunbird plugin exposes the automation and message-tool subset listed in its settings.
+All 72 features are included in the Phone Original APK and documented here for every build. The PC Original panel shows the 27 features that map to desktop Discord; Android-only entries are hidden from the panel. The PC Rust Sunbird plugin exposes the automation and message-tool subset listed in its settings.
 
 ### Messages (18)
 
