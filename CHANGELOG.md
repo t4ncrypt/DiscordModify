@@ -1,5 +1,21 @@
 # Changelog
 
+## v26 (2027-01-02)
+
+### Roblox overlay isolation
+- **PC Original — `discord-pc-original.exe`:** loader v3 now injects only into Discord's real main window. It rejects overlay and popout windows (including every `windowKey`-tagged child window) and `/overlay`, `/game-overlay`, `/popout` routes. The runtime also refuses to boot when Discord's overlay marker or sentinel is present. Reinstalling over an older loader updates it while keeping the original `index.js.discord-orig` backup.
+- **PC Rust — `discord-pc-rust.exe`:** the plugin now runs only inside Discord Phoenix (`phoenix.discord`, `phoenix.settings`, `phoenix.ui` required, plus a `discord.com` host when a host is exposed). The launcher accepts only real Discord install folders (top-level `Discord.exe`, or an `app-*` / `phoenix-*` folder containing `Discord.exe`); paths such as Roblox or Windows are rejected before `discord.txt` is written or Sunbird starts.
+
+### Quest response parsing and speed
+- **Phone Original, PC Original, PC Rust:** quest responses unwrap `quest_user_status` / `questUserStatus` / `user_status` / `userStatus` / root payloads, fall back between `WATCH_VIDEO` and `WATCH_VIDEO_ON_MOBILE`, and read `completed_at` / `completedAt` from the wrapper or root. Fixes quests stuck on Watch Video when Discord returns a wrapped status.
+- **Phone Original — `discord-original.apk`:** video progress now advances in `floor(timestamp) + 8` steps, caps the allowed timestamp at the target, accepts final progress at or above the target as complete, and limits Play/Activity heartbeats to 12 seconds.
+- **PC Original — `discord-pc-original.exe` (24.3.0)** and **PC Rust — `discord-pc-rust.exe` (24.2.0):** video quests try a one-shot jump to the target timestamp, then fall back to enrollment-anchored pacing with a 12-second grace, 8-second steps, floor timestamps and a 120-second stall timeout. Play/Activity heartbeats run every ~12–15 seconds instead of waiting for the remaining time to drop under 60 seconds; at target they send `terminal: true` with 3 retries and report a clear error if Discord stops counting.
+- **Browser extension — `tancrypt-auto-quest-1.9.5.zip`:** default speed mode is now `turbo`; a stored `safe` preference is still honored.
+- **Phone Rust — `discord-rust.apk`:** unchanged from v23/v24/v25 (same build and SHA-256).
+
+### Signing
+- Phone Original is signed with a fresh key again; uninstall the previous modded Discord before installing this APK.
+
 ## v25 (2027-01-02)
 
 ### Auto Quests — all Quest types run together
