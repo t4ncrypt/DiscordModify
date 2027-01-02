@@ -11,11 +11,20 @@
 - Send long messages now forces `POST` on the split-send request.
 - Added Web (Chrome) / Console selector for Platform spoof in the Appearance tab.
 - Dismissing the Do Not Disturb banner now clears its active flag so later banners show again.
+- Auto Quests and Auto Badges fixed in real Electron Discord: the user token is captured from the gateway IDENTIFY payload, Discord API request Authorization headers, `localStorage` (`token` / `tokens`) and the webpack token getter, with a safe probe chunk id.
+- All "Phone only" entries removed from the Features tab; the panel now lists only the 27 desktop features.
+- Toggling any feature refreshes the panel in place, keeping the current scroll position.
+- Fixed duplicated `completed` text in the quest status line.
+- Runtime/launcher version bumped to 24.1.0.
 
 ### PC Rust — `discord-pc-rust.exe`
 - Reply without pinging only clears `replied_user` and keeps existing `allowed_mentions` fields (`parse`, `roles`).
 - Auto Badges restart now stops when both sub-toggles are off; plugin unload stops quests and badges fully.
 - Console output uses a plain ASCII ellipsis.
+- Hide typing indicator now intercepts `POST /channels/{id}/typing` instead of hooking gateway opcode 3 (`PRESENCE_UPDATE`), so typing is hidden without dropping presence updates.
+- Auto Badges retries the initial science/launch events up to 3 times on failure and clears the error after a successful heartbeat.
+- Account switches restart active quest/badge automation for the new user.
+- Plugin/launcher version bumped to 24.1.0.
 
 ### Android — `discord-original.apk`, `discord-rust.apk`
 - Unchanged from v23 (same builds and SHA-256).
