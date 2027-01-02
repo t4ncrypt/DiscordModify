@@ -2,9 +2,9 @@
 
 Modded Discord builds for Android and Windows PC. Every build ships the same **72-feature catalog including Auto Quests and Auto Badges**, with an Original build (the full feature set) and a Rust build (Discord Phoenix powered by Sunbird on desktop, and a patched Phoenix client on Android).
 
-[**Downloads (v24)**](https://github.com/t4ncrypt/DiscordModify/releases/tag/v24) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
+[**Downloads (v25)**](https://github.com/t4ncrypt/DiscordModify/releases/tag/v25) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
 
-**Release v24 files — 2 platforms, Original + Rust**
+**Release v25 files — 2 platforms, Original + Rust**
 
 | Platform | Version | File | What it is |
 | --- | --- | --- | --- |
@@ -13,12 +13,15 @@ Modded Discord builds for Android and Windows PC. Every build ships the same **7
 | PC (Windows) | Original | [`discord-pc-original.exe`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-pc-original.exe) | Installer/patcher for the installed Electron Discord. Adds the Mods panel directly inside Discord (`Discord → Mods`) with 27 desktop features including Auto Quests and Auto Badges; uninstall restores the original loader |
 | PC (Windows) | Rust | [`discord-pc-rust.exe`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/discord-pc-rust.exe) | Bundled Sunbird + `phoenix.dll` + Mods plugin launcher for an installed Discord Phoenix. Extracts Sunbird, prepares the plugin, and opens Phoenix through Sunbird |
 
+**Browser extension (Chromium):** [`tancrypt-auto-quest-1.9.5.zip`](https://github.com/t4ncrypt/DiscordModify/releases/latest/download/tancrypt-auto-quest-1.9.5.zip) — all pending quests on `discord.com/quest-home` (Watch Video, Play Game, Play Activity, Stream, Achievement) run together.
+
 ## What's inside
 
-- **Phone Original:** all **72 features including Auto Quests and Auto Badges** in **Discord → Settings → Features**. Auto Quests finishes video, Play and Activity Quests in the background. Auto Badges plays real PC games in the background for game time and unique games, with Permanent rotation. Full feature list and benefits below.
+- **Phone Original:** all **72 features including Auto Quests and Auto Badges** in **Discord → Settings → Features**. Auto Quests runs every video, Play and Activity Quest at the same time in the background. Auto Badges plays real PC games in the background for game time and unique games, with Permanent rotation. Full feature list and benefits below.
 - **Phone Rust:** official Discord Phoenix (Rust Android client) with the account access gate patched and signed with a fresh key. Stock Phoenix UI; the tancrypt plugin and Sunbird are desktop-only and are not included in this APK.
 - **PC Original:** **27 desktop features including Auto Quests and Auto Badges**, shown inside Discord under the **Mods** button; Android-only entries are hidden from the panel. Features that have options show a collapsible `>` button that opens their options inside the row (Quest options: video/Play/Activity, auto-enroll; Badge options: game time, unique games, Permanent, cycle interval, games at once; plus font, accent color, highlight color, theme CSS, translate language, platform spoof mode, watched users and HypeSquad buttons).
-- **PC Rust:** bundled Sunbird runtime plus the Discord Mods plugin for Discord Phoenix with Auto Quests, Auto Badges, hide typing, send long messages, reply without pinging, delete without a trace, keep deleted messages, translate messages, view raw data, custom CSS and custom font. The plugin is loaded through Sunbird's plugin loader (`PHOENIX_HOME`).
+- **Browser extension:** `tancrypt-auto-quest-1.9.5.zip` for Chromium browsers finishes pending Discord quests on `discord.com/quest-home` with no account login, license key, or activation; it uses the Discord session already open in the tab.
+- **PC Rust:** bundled Sunbird runtime plus the Discord Mods plugin for Discord Phoenix with Auto Quests, Auto Badges, hide typing, send long messages, reply without pinging, delete without a trace, keep deleted messages, translate messages, view raw data, custom CSS and custom font. Auto Quests runs every Video, Play and Activity Quest at the same time. The plugin is loaded through Sunbird's plugin loader (`PHOENIX_HOME`).
 
 ## Install — Phone (Android)
 
