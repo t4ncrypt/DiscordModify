@@ -1,5 +1,28 @@
 # Changelog
 
+## v24 (2027-01-02)
+
+### PC Original — `discord-pc-original.exe`
+- Fixed already-running Discord detection so the installer no longer opens Discord a second time.
+- `--uninstall` now restores the stock `index.js` loader even if the `index.js.discord-orig` backup is missing, so Discord is never left with a broken loader.
+- Translate default fallback fixed to `en`; the remaining Indonesian rate-limit message is now English.
+- HypeSquad buttons in the Account tab are now gated by the HypeSquad feature toggle.
+- Keep deleted messages no longer records duplicate edit-history entries.
+- Send long messages now forces `POST` on the split-send request.
+- Added Web (Chrome) / Console selector for Platform spoof in the Appearance tab.
+- Dismissing the Do Not Disturb banner now clears its active flag so later banners show again.
+
+### PC Rust — `discord-pc-rust.exe`
+- Reply without pinging only clears `replied_user` and keeps existing `allowed_mentions` fields (`parse`, `roles`).
+- Auto Badges restart now stops when both sub-toggles are off; plugin unload stops quests and badges fully.
+- Console output uses a plain ASCII ellipsis.
+
+### Android — `discord-original.apk`, `discord-rust.apk`
+- Unchanged from v23 (same builds and SHA-256).
+
+### Documentation
+- Release notes and README updated for v24.
+
 ## v23 (2027-01-02)
 
 ### Phone Original — `discord-original.apk`
