@@ -5,6 +5,10 @@
 - Fixed Quest Completer logging the account out: desktop Play/Activity quest heartbeats (and application lookups) now use a separate desktop-bound token minted through Authentication Handoff instead of sending desktop headers on the mobile session token.
 - If handoff is refused, desktop quest heartbeats are skipped instead of risking a 401 session revoke. Video quests and mobile Activity quests stay on the normal phone session with no desktop headers.
 - Same 72 features as v22.
+- Added **Phone Rust** build: `discord-rust.apk`, the official Discord Phoenix (Rust) client (`com.discord.phoenix`, arm64-v8a) with the tancrypt Quests & Badges plugin built in.
+- Added **PC Original** build: `tancrypt-pc-original.exe`, a standalone launcher that attaches the tancrypt runtime to the installed Discord desktop client without modifying Discord files. The PC panel includes **Complete Quests automatically** (video, Play, Activity) and **Complete badges automatically** (game time, unique games, cycle interval, games at once, Permanent).
+- Added **PC Rust** build: `tancrypt-pc-rust.exe`, a Sunbird plugin launcher for Discord Phoenix with Auto Quests, Auto Badges, message tools, custom CSS and custom font.
+- Phone Original APK is now published as `discord-original.apk` (same build as the earlier v23 `discord.apk`).
 
 ## v22 (2027-01-01)
 
