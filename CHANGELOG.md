@@ -1,14 +1,36 @@
 # Changelog
 
-## v23 (2027-01-01)
+## v23 (2027-01-02)
 
-- Fixed Quest Completer logging the account out: desktop Play/Activity quest heartbeats (and application lookups) now use a separate desktop-bound token minted through Authentication Handoff instead of sending desktop headers on the mobile session token.
+### Phone Original — `discord-original.apk`
+- Discord 351.11 - Stable with all 72 features including Auto Quests and Auto Badges.
+- Fixed Quest Completer logging the account out: desktop Play/Activity quest heartbeats and application lookups use a separate desktop-bound token minted through Authentication Handoff instead of sending desktop headers on the mobile session token.
 - If handoff is refused, desktop quest heartbeats are skipped instead of risking a 401 session revoke. Video quests and mobile Activity quests stay on the normal phone session with no desktop headers.
-- Same 72 features as v22.
-- Added **Phone Rust** build: `discord-rust.apk`, the official Discord Phoenix (Rust) Android client (`com.discord.phoenix`, arm64-v8a) patched with DiscordPhoenixPatcher (account access gate removed) and signed with a fresh key. Stock Phoenix UI: no tancrypt feature plugin (Sunbird is desktop-only).
-- Added **PC Original** build: `tancrypt-pc-original.exe`, a standalone launcher that attaches the tancrypt runtime to the installed Discord desktop client without modifying Discord files. The PC panel includes **Complete Quests automatically** (video, Play, Activity) and **Complete badges automatically** (game time, unique games, cycle interval, games at once, Permanent).
-- Added **PC Rust** build: `tancrypt-pc-rust.exe`, a Sunbird plugin launcher for Discord Phoenix with Auto Quests, Auto Badges, message tools, custom CSS and custom font.
-- Phone Original APK is now published as `discord-original.apk` (same build as the earlier v23 `discord.apk`).
+
+### Phone Rust — `discord-rust.apk`
+- Official Discord Phoenix (Rust) Android client (`com.discord.phoenix`, arm64-v8a) with the account access gate patched and signed with a fresh RSA key.
+- Stock Phoenix UI. The tancrypt plugin and Sunbird are not bundled: Sunbird's plugin loader is desktop-only.
+
+### PC Original — `discord-pc-original.exe`
+- Renamed from the old PC build to **Discord PC Original**; visible app branding is Discord / Discord PC Original throughout the panel, notifications and Info tab.
+- New installer architecture: modifies the installed Electron Discord directly by backing up `modules\discord_desktop_core-1\discord_desktop_core\index.js` to `index.js.discord-orig` and installing the Discord PC Original loader and `discord_features.js`. Features now live directly inside Discord after install.
+- The loader hooks Electron's `web-contents-created` event and injects the runtime into Discord pages; does not kill a running Discord and only launches it when not already running.
+- Options added: `--discord PATH`, `--install-only` / `--no-launch`, `--status`, `--uninstall` (restores the original loader and deletes panel files), `--version`, `--help`.
+- Panel now lists the full **72-feature catalog** with desktop-adapted controls and phone-only entries marked **Phone only**; 27 features are switchable on desktop. Auto Quests and Auto Badges remain in the Features tab with quest and badge options.
+- Panel UI translated to English; default Translate target is `en`.
+- Added the missing Jump to first message button; fixed its visibility toggle.
+
+### PC Rust — `discord-pc-rust.exe`
+- Renamed to **Discord PC Rust**; the Sunbird plugin is now **Discord Mods** (`plugins\discord-mods.js`) with English UI and toasts, default Translate target `en`, and `discord-mods` plugin settings key.
+- Now bundles Sunbird (`sunbird.exe`), `phoenix.dll` (build `2026.12.31.0135-b0b1c56af`) and the plugin inside the executable via Node SEA assets.
+- Extracts the bundled Sunbird runtime to `%LOCALAPPDATA%\Sunbird`, writes `version.txt` and `discord.txt` pointing at the Discord folder, prepares the plugin home at `%LOCALAPPDATA%\Discord\phoenix-mod`, and launches `sunbird.exe` with `PHOENIX_HOME`.
+- Requires user-installed Discord Phoenix; Phoenix files are not modified.
+- Options: `--prepare-only`, `--home DIR`, `--sunbird-dir DIR`, `--discord DIR`, `--version`, `--help`.
+
+### Documentation
+- README, CHANGELOG and release notes rewritten fully in English.
+- README lists and explains all 72 features with benefits, including Auto Quests and Auto Badges.
+- PC sections now describe the new installer, bundled Sunbird runtime, uninstall and prepare-only options.
 
 ## v22 (2027-01-01)
 
