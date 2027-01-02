@@ -2,9 +2,9 @@
 
 Modded Discord builds for Android and Windows PC. Every build ships the same **72-feature catalog including Auto Quests and Auto Badges**, with an Original build (the full feature set) and a Rust build (Discord Phoenix powered by Sunbird on desktop, and a patched Phoenix client on Android).
 
-[**Downloads (v25)**](https://github.com/t4ncrypt/DiscordModify/releases/tag/v25) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
+[**Downloads (v26)**](https://github.com/t4ncrypt/DiscordModify/releases/tag/v26) · [Releases](https://github.com/t4ncrypt/DiscordModify/releases) · [Changes](CHANGELOG.md) · [Support Discord](https://discord.gg/zNmPs6hKN)
 
-**Release v25 files — 2 platforms, Original + Rust**
+**Release v26 files — 2 platforms, Original + Rust**
 
 | Platform | Version | File | What it is |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Modded Discord builds for Android and Windows PC. Every build ships the same **7
 ### Original — `discord-pc-original.exe`
 
 1. Keep the normal **Discord desktop** app installed (`%LOCALAPPDATA%\Discord\app-*`). Electron Discord only; the PowerShell client and Phoenix are not touched by this build.
-2. Run `discord-pc-original.exe`. The installer finds the newest `app-*` folder, backs up the original `modules\discord_desktop_core-1\discord_desktop_core\index.js` to `index.js.discord-orig`, and writes the Discord PC Original loader plus its embedded `discord_features.js` runtime into the same folder. The loader hooks Electron's `web-contents-created` event and injects the runtime into Discord pages.
+2. Run `discord-pc-original.exe`. The installer finds the newest `app-*` folder, backs up the original `modules\discord_desktop_core-1\discord_desktop_core\index.js` to `index.js.discord-orig`, and writes the Discord PC Original loader plus its embedded `discord_features.js` runtime into the same folder. The loader (v3) hooks Electron's `web-contents-created` event and injects the runtime only into Discord's main window; overlay and popout windows (including every `windowKey`-tagged child window) and `/overlay`, `/game-overlay`, `/popout` routes are ignored. The runtime also refuses to boot when Discord's overlay marker or sentinel is present, so the Mods panel cannot appear over games or in other apps.
 3. If Discord is not running, the installer opens it. If Discord is already open, it does **not** kill it — restart Discord manually to load the panel.
 4. Click the **Mods** button at the bottom-left of Discord to open the panel: **Features** and **Info**. The **Features** tab lists the 27 desktop features, including **Complete Quests automatically** and **Complete badges automatically**; Android-only entries are not shown. Features with extra settings have a `>` button on the row — click it to expand the options inside the row, like the phone version. Settings save automatically in Discord localStorage. Some gateway features take effect after a reconnect (`Ctrl+R`).
 5. Options: `--discord PATH` (Discord.exe, app-* folder or Discord install folder), `--install-only` / `--no-launch`, `--status`, `--uninstall` (restores `index.js` and deletes the panel files), `--version`, `--help`.
@@ -45,7 +45,7 @@ Modded Discord builds for Android and Windows PC. Every build ships the same **7
 ### Rust — `discord-pc-rust.exe`
 
 1. Install **Discord Phoenix** (`%LOCALAPPDATA%\Discord\phoenix-*`) first. The Phoenix client itself is about 714 MB and stays user-installed; this exe does not download or modify Phoenix files.
-2. `discord-pc-rust.exe` bundles the official **Sunbird** launcher (`sunbird.exe`, license EUPL-1.2), `phoenix.dll` (build `2026.12.31.0135-b0b1c56af`) and the **Discord Mods** plugin. On first run it extracts Sunbird to `%LOCALAPPDATA%\Sunbird`, writes `version.txt` so Sunbird uses the bundled DLL, writes `discord.txt` pointing at `%LOCALAPPDATA%\Discord`, prepares the plugin home at `%LOCALAPPDATA%\Discord\phoenix-mod` (`plugins\discord-mods.js` and `plugins.json`), and starts `sunbird.exe` with `PHOENIX_HOME` set to that home.
+2. `discord-pc-rust.exe` bundles the official **Sunbird** launcher (`sunbird.exe`, license EUPL-1.2), `phoenix.dll` (build `2026.12.31.0135-b0b1c56af`) and the **Discord Mods** plugin. On first run it validates that the target is a real Discord install (a folder with `Discord.exe`, or an `app-*` / `phoenix-*` folder containing `Discord.exe`); other folders such as Roblox or Windows are rejected before anything is written or launched. It then extracts Sunbird to `%LOCALAPPDATA%\Sunbird`, writes `version.txt` so Sunbird uses the bundled DLL, writes `discord.txt` pointing at `%LOCALAPPDATA%\Discord`, prepares the plugin home at `%LOCALAPPDATA%\Discord\phoenix-mod` (`plugins\discord-mods.js` and `plugins.json`), and starts `sunbird.exe` with `PHOENIX_HOME` set to that home.
 3. Open Sunbird's plugin settings for **Discord Mods** to toggle features. All automation switches are off by default; Auto Quests and Auto Badges can be turned on separately. The plugin exposes quest and badge automation plus hide typing, send long messages, reply without pinging, delete without a trace, keep deleted messages, translate messages, view raw data, custom CSS and custom font.
 4. Options: `--prepare-only` writes the plugin and bundled Sunbird files without launching Phoenix, `--home DIR` overrides the plugin home, `--sunbird-dir DIR` overrides where Sunbird is extracted, `--discord DIR` overrides the Discord folder, `--version`, `--help`.
 5. Sunbird is distributed under the EUPL-1.2; its license notice is included with the bundled runtime.
