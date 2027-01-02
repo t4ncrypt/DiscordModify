@@ -33,6 +33,7 @@
 
 ### Documentation
 - Release notes and README updated for v24.
+- Added PowerShell uninstall steps for PC Original and PC Rust in README and release notes.
 
 ## v23 (2027-01-02)
 
